@@ -25,20 +25,19 @@ The whole team did the literature review, chose the two metrics, and defined the
 
 ## 🎯 **Project Highlights**
 
-- Built a **two-metric evaluation framework** for agent benchmarks. *Correctness* combines a deterministic Python audit
+- Built a **two-metric evaluation framework** for agent benchmarks. *Correctness* uses a deterministic Python audit
   (4 checks) with an LLM-as-a-judge rubric (4 semantic dimensions). *Tool usage diversity* is the normalized Shannon
   entropy of reference tool calls.
-- **Validated the metrics with controlled corruptions.** We injected 7 kinds of defects into τ²-bench and 4 into the
-  synthetic data at rates of 0–100%. The evaluator's score matched the pre-declared expected score at every rate
-  (**10 of 10 domain runs PASS**), and every corrupted task was flagged in the intended check.
-- **Scored 342 benchmark tasks** without running any agent: Automation Anywhere's 64 synthetic tasks in 7 enterprise
-  domains and 278 τ²-bench tasks in 3 domains.
-- **Found concrete defects in the synthetic dataset.** The LLM judge rated 62% of synthetic rubric judgments
-  *uncertain* and 11.5% *violations*, for a mean semantic correctness of **57.5%**. The stricter deterministic audit
-  scored **84.1%**, against **98.2%** for τ²-bench. Examples include mock tools that return the same transaction for
-  every input, missing policy-required steps, and reference calls that break tool contracts.
-- Made every result **reproducible**: one locked environment, seeded experiments, SHA-256 fingerprints of all inputs,
-  and a single script that regenerates every figure below.
+- **Validated correctness on 4,725 corrupted task evaluations.** Every injected defect lowered the score and was
+  caught by the intended check. The deterministic evaluator produced zero false alarms on 60 constructed clean controls.
+  Tool usage diversity fell to zero in every domain when restricted to one tool.
+- **Scored 342 benchmark tasks in the dataset comparison**, covering 278 τ²-bench tasks in 3 domains and 64 synthetic
+  tasks in 7 domains. The comparison used benchmark definitions and reference tool calls and required no agent execution.
+- **The LLM judge found the largest correctness gap.** τ²-bench scored **83.9%** and the synthetic dataset scored
+  **57.5%**. Deterministic correctness scores were closer at **98.2%** and **94.5%**. Synthetic defects included
+  outcomes the tools could not produce, skipped policy steps, and placeholder data.
+- **Made the deterministic experiments reproducible** with a locked environment, seeded runs, and SHA-256 input
+  fingerprints. The figure script reads saved LLM judgments and regenerates the figures below.
 
 ---
 
@@ -220,8 +219,8 @@ below.*
 - **The mock tools ignore their inputs.** In banking fraud monitoring, `retrieve_transaction_details` returns
   transaction `TX-998877` in 12 of 13 tasks, while the milestones expect `TX-10001`, `TX-20002`, and so on. The
   expected outputs therefore can't be reproduced from the tools.
-- **τ²-bench has an executable ground truth.** Real tools and a database let us replay every reference call and check
-  the final state, which is much stronger evidence than static reading.
+- **τ²-bench supports reference replay.** Real tools and a database let us execute reference calls and check final
+  states when executable outcome assertions are available.
 
 ---
 
@@ -259,8 +258,8 @@ Each task receives four checks, each scored 1 (pass), 0 (fail), or null (cannot 
 | `output_consistency` | Tool outputs agree with expected milestones and outcomes (τ²: real replay on a fresh database) |
 
 `Task score = mean of non-null checks` and `Dataset score C_det = mean of task scores`.
-For τ²-bench, every reference action is executed in order on a fresh copy of the database. Replay stops at the first
-invalid call, and the final state is compared with the benchmark's assertions.
+For τ²-bench, the evaluator replays reference actions in order on a fresh copy of the database and stops at the first
+invalid call. It checks the final state separately when independent executable assertions are available.
 
 **2. Semantic correctness, LLM-as-a-judge** (`evaluation/llm_judge.py`, `correctness_op/llm_judge.py`)
 
@@ -294,8 +293,8 @@ and 100%. It applies one mutation per task and **declares in advance** the exact
 include unknown tools, wrong argument types, missing or extra arguments, nonexistent entities, broken
 preconditions, and mismatched IDs. A run passes only if every corrupted task's score drops in the intended check,
 every check vector matches exactly, and the observed dataset score equals the expected score (to within 1e-12).
-Diversity is validated by subsetting the data to a single tool, which should drop the score to 0, and to single-tool
-tasks only, which should lower it.
+Diversity is validated by restricting the calls to one tool, which should drop the score to 0. A second test measures
+diversity on the subset of tasks that each use one tool.
 
 ### Code highlights
 
@@ -318,67 +317,80 @@ tasks only, which should lower it.
 
 ### Summary
 
-| Dataset | Tasks | Deterministic correctness | Tasks passing all checks | LLM-judge correctness | Tool usage diversity | Metric validation |
+Tool usage diversity is averaged across
+domains. Correctness scores average the scored tasks.
+
+| Dataset | Tasks | Deterministic correctness | Tasks with no failed checks | LLM-judge correctness | Mean tool usage diversity | Deterministic validation |
 |---|---:|---:|---:|---:|---:|---|
-| Synthetic (7 domains) | 64 | 94.5%, or **84.1%** with the stricter audit | 78.1% | **57.5%** (63 tasks) | 0.86–0.90 | 7 / 7 PASS |
-| τ²-bench (3 domains) | 278 | **98.2%** | 94.6% | 50.0% vs. 21.4% synthetic¹ | 0.52–0.81 | 3 / 3 PASS |
+| τ²-bench (3 domains) | 278 | **98.2%** | 94.6% | **83.9%** (278 tasks) | **0.67** | 3 / 3 PASS |
+| Synthetic (7 domains) | 64 | **94.5%** | 78.1% | **57.5%** (63 tasks) | **0.87** | 7 / 7 PASS |
 
-¹ Pilot with the newer judge prompt, one sampled task per domain (3 τ² and 7 synthetic tasks). It shows the
-direction of the gap, but the sample is too small to report a τ²-bench average.
+A task can have no failed checks while some checks are unavailable. The results presented use the
+`tau2-1.0` prompt for τ²-bench and prompt version `1.0` for the synthetic dataset.
+[Archived τ²-bench results and run metadata](https://github.com/Break-Through-Tech/Automation-Anywhere-2B-evaluation-framework-for-synthetic-agent-benchmark-datasets/tree/13c51df8523f4af133c7cfdfe6ab162f9583afbe/llm_t-bench_results) ·
+[Saved synthetic judgments](llm_synthetic_results/)
 
-### 1. The correctness metric works: injected defects are caught exactly
+### 1. Deterministic checks catch the injected defects
 
 ![Expected vs observed scores under corruption](docs/images/corruption_validation.png)
 
 *Figure 2. Each line is one of the 7 corruption types injected into τ²-bench at 0–100% of eligible tasks. The gray
-line is the score the harness predicted before running; the orange dots are what the evaluator produced. They agree
-at every point, every corrupted task was caught in the intended check, and the same holds for all 7 synthetic
-domains (4 corruption types each). Running the experiment twice gives byte-identical reports.*
+lines are the expected scores and the orange dots are the observed scores. They agree at every tested rate.
+The same held across the 7 synthetic domains, which each used 4 corruption types.*
 
-### 2. τ²-bench is more correct than the synthetic dataset
+Slide 18 reports **4,725 corrupted task evaluations across 10 distinct defect types**. That total includes 3,800
+evaluations across the 10 benchmark-domain runs, 777 from the constructed control campaigns, and 148 from the harness
+demo. Every injected defect lowered the score and was caught by the intended check. The deterministic evaluator
+produced **0 false alarms on 60 constructed clean controls**.
+
+### 2. Both datasets score highly on deterministic correctness
 
 ![Deterministic correctness by domain](docs/images/deterministic_correctness.png)
 
-*Figure 3. The solid bars are the average check score; the hatched bars are the share of tasks with no failed check.
-τ²-bench airline and telecom pass every check under real tool replay. Retail loses points on 15 tasks: 5 reference
+*Figure 3. The solid bars show the mean task score. The hatched bars show the share of tasks with no failed check.
+τ²-bench airline and telecom had no failed checks, with all four checks evaluated for 41 of 50 airline tasks and
+71 of 114 telecom tasks. Of the 15 retail tasks with failed checks, 5 reference
 products or orders that don't exist in the database, 8 fail with "User not found", and 2 break a tool precondition
 (exchanging an undelivered order, or an insufficient gift-card balance). Synthetic healthcare prior authorization
 (33% of tasks clean) and banking customer onboarding (50%) have the most signature defects: reference calls pass
 objects that don't match the declared types (for example, `clinical_data` that isn't a `ClinicalDocumentationResult`)
-or a `customer_id` that isn't a string. The bars use the static synthetic reader so that
-both datasets go through the same harness. The stricter standalone audit, which also simulates mock-tool outputs,
-lowers the synthetic score to **84.1%**: banking fraud monitoring falls to 75% because every expected output
-contradicts the mock tool.*
+or a `customer_id` that isn't a string. The bars use static checks for the synthetic dataset and real tool replay
+for τ²-bench.*
+
+The standalone synthetic audit also checks predicted mock responses against expected outputs. It scores the synthetic
+set **84.1%**, with banking fraud monitoring at **75%** because each task has at least one output mismatch.
 
 ### 3. The LLM judge finds semantic problems that rules cannot
 
 ![LLM judge results on the synthetic dataset](docs/images/llm_judge_synthetic.png)
 
 *Figure 4. Mean semantic correctness ranges from 47.5% (insurance claims) to 80.4% (banking deposits). Across 252
-judgments, 62% are "uncertain", meaning the task does not contain enough evidence to confirm it, and 29 are outright
-violations. Most violations are in policy compliance: reference workflows skip steps the policy requires, such as
-checking fraud databases before scoring or routing a claim to an adjuster. One healthcare reference call sets
-`insurance=null` even though the tool requires an insurance object.*
+synthetic judgments, 156 (62%) were uncertain and 29 (11.5%) were violations. Policy compliance accounted for the
+largest share of violations (14 of 29). Examples include scoring alerts before the required fraud-database check
+and creating claims without checking coverage.*
+
+**25 of 63** synthetic tasks were uncertain on all four dimensions.
+The largest gaps were workflow feasibility (**0.97 vs. 0.58**) and expected outcome validity (**0.90 vs. 0.55**),
+with τ²-bench listed first. Policy compliance scored lowest in both datasets.
 
 ### 4. Tool usage diversity behaves correctly but does not reflect quality on its own
 
 ![Tool usage diversity](docs/images/tool_usage_diversity.png)
 
 *Figure 5. Restricting the data to a single tool drops every domain to 0.00, and keeping only single-tool tasks
-lowers each τ²-bench score, so the metric passes its validation tests. However, the synthetic data scores **higher**
-(0.86–0.90) than τ²-bench (0.52–0.81). Each synthetic reference solution scripts nearly every tool in a small
-inventory, whereas τ²-bench tasks are targeted: most telecom tasks need just one call. Entropy rewards even spread,
-not realistic task variety.*
+lowers each τ²-bench score. Synthetic domain scores average **0.87** (range 0.86–0.90), and τ²-bench domain scores
+average **0.67** (range 0.52–0.81). Scripted synthetic workflows tend to spread calls across most of the available
+tools. In τ²-bench, most telecom tasks use a single call.
 
 ### Against the challenge's success criteria
 
 | Criterion | Result |
 |---|---|
-| Discriminative power | ✅ Correctness separates the datasets (98.2% vs. 84.1% deterministic; the LLM pilot gives 50% vs. 21%). ⚠️ Diversity separates them too, but in the opposite direction. |
-| Score-to-reality alignment | ✅ For correctness: every low score traces to a concrete, cited defect. |
-| Metric validation | ✅ 10 / 10 deterministic validation runs pass; the diversity perturbations pass. |
+| Discriminative power | LLM-judge correctness showed the largest gap (83.9% vs. 57.5%). Both datasets scored highly on deterministic checks (98.2% vs. 94.5%). Synthetic data had higher tool usage diversity (0.87 vs. 0.67). |
+| Score-to-reality alignment | Deterministic reports identify specific failed checks. Semantic scores also reflect cases where the available evidence was insufficient. |
+| Metric validation | All 10 benchmark-domain deterministic runs passed, and diversity dropped to zero in all single-tool tests. |
 | Actionable reporting | ✅ Per-task `report.md` files list the failing task, check, and evidence. |
-| Reproducibility | ✅ Seeded runs give byte-identical reports; inputs are hashed and the environment is locked. |
+| Reproducibility | ✅ Seeded deterministic runs produce byte-identical reports with a locked environment and hashed inputs. |
 
 ---
 
@@ -387,22 +399,21 @@ not realistic task variety.*
 **What worked.**
 - *Declaring expected results before corrupting.* Each mutation declares the exact check vector it should produce,
   not just "the score should go down". A defect caught by the wrong check, or an average that happens to match,
-  therefore still fails validation. All 3,800 corrupted evaluations matched their declared vectors.
+  therefore still fails validation.
 - *Executing τ²-bench rather than reading it.* Real tool replay turned "looks plausible" into "provably runs," and
   surfaced 15 retail tasks with missing entities or failing preconditions.
 - *Separating the two correctness scorers.* The deterministic audit and the LLM judge disagree in useful ways.
-  Banking fraud monitoring passes every static check, yet the judge flagged 13 issues in it; the two catch different
-  kinds of error.
+  Banking fraud monitoring passes the static checks in the shared evaluator. The standalone audit found mock output
+  mismatches, and the judge assigned 13 violations across the four rubric dimensions.
 
 **What didn't work, and why.**
 - *Comparing synthetic and τ²-bench evidence.* Synthetic tasks have mock tools and no database, so they can only be
   checked statically. We keep their scores separate and label them, but the 98.2% vs. 94.5% comparison is not
   strictly like for like.
-- *The LLM judge is cautious and costly.* 62% "uncertain" judgments partly reflect missing context in the synthetic
-  tasks, which is a finding in itself, but they also make the score harder to interpret. Only a small τ²-bench
-  sample with the final prompt is saved in this repository, so the cross-dataset LLM comparison is a pilot. On the constructed
-  controls, the judge had no false positives on clean tasks (0%), but it sometimes penalized dimensions beyond the
-  one we corrupted, so its control validation did not fully pass.
+- *The LLM judge is cautious and costly.* The later `semantic-correctness-v3` pilot judged one task per domain,
+  averaging 50.0% on 3 τ²-bench tasks and 21.4% on 7 synthetic tasks. These are sample means. The newer judge
+  passed all three clean controls and failed the overall control experiment because it sometimes penalized additional
+  dimensions. [Validation notebook](notebooks/correctness_validation.ipynb)
 - *Diversity as a quality signal.* Normalized entropy measures spread, not coverage of realistic scenarios. Long,
   scripted synthetic workflows inflate it, so it should not be read as "higher is better" across datasets.
 
@@ -410,8 +421,6 @@ not realistic task variety.*
 
 ## 🚀 **Next Steps**
 
-- **Run the LLM judge on all of τ²-bench**, and use several judge models or repeated runs (an "LLM jury") to measure
-  agreement and reduce the uncertain rate.
 - **Add human-reviewed labels** for a sample of original tasks, so we can report true false-positive rates instead of
   relying only on constructed controls.
 - **Improve the diversity metric**: normalize by task length, add *tool-sequence* diversity (distinct call orderings),
