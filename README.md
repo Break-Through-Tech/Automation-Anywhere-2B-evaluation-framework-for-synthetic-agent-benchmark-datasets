@@ -11,11 +11,11 @@ benchmark and to the public **τ²-bench** benchmark.
 
 | Name | GitHub Handle | Contribution |
 |------|---------------|--------------|
-| Anderson Chan | [@TheAndyPi](https://github.com/TheAndyPi) | Correctness validation harness with partial-credit scoring, τ²-bench and synthetic adapters, Markdown/JSON reporting, semantic LLM-judge integration, and the benchmark validation notebook |
+| Anderson Chan | [@TheAndyPi](https://github.com/TheAndyPi) | Correctness validation harness with partial-credit scoring, τ²-bench and synthetic adapters, Markdown/JSON reporting, and the benchmark validation notebook |
 | Andrei Dominic Magno | [@andreimagn0](https://github.com/andreimagn0) | Deterministic correctness audit (schema, signature, reference, and output checks), migration to `uv` and Python 3.13, and package configuration |
 | Anilov Villanueva | [@PaoloAJ](https://github.com/PaoloAJ) | Correctness validation design (corruption-injection approach), τ²-bench correctness runs and comparison plots, and project documentation |
 | Brandon Jaipersaud | [@Brandon-J23](https://github.com/Brandon-J23) | First implementation of the tool usage diversity metric (normalized Shannon entropy over a fixed tool inventory) |
-| Cailan Jeremiah-Barry | [@CailanJB](https://github.com/CailanJB) | LLM-as-a-judge correctness rubric and scorer, judge runs on all synthetic domains and τ²-bench, first deterministic correctness script, and the validation approach write-up |
+| Cailan Jeremiah-Barry | [@CailanJB](https://github.com/CailanJB) | LLM-as-a-judge correctness rubric and scorer integration, judge runs on all synthetic domains and τ²-bench, first deterministic correctness script, and the validation approach write-up |
 | Jonathan Martin | [@jsm24c](https://github.com/jsm24c) | Perturbation validation and command-line summary for tool usage diversity |
 | Salma Mohammad | [@SalmaM04](https://github.com/SalmaM04) | Validation tests and analysis configuration for tool usage diversity, and τ²-bench diversity plots |
 
@@ -58,7 +58,7 @@ cd Automation-Anywhere-2B-evaluation-framework-for-synthetic-agent-benchmark-dat
 uv sync --locked --extra tau2 --extra notebook   # core + τ²-bench integration + Jupyter
 ```
 
-The `tau2` extra installs τ²-bench pinned to commit `5ade54e`. To load its task data, clone the same revision next
+The `tau2` extra installs τ²-bench pinned to [commit `5ade54e` of the τ²-bench repository](https://github.com/sierra-research/tau2-bench/commit/5ade54e282a4555e4d6c52d6b9b861ea8872afa6). To load its task data, clone the same revision next
 to this repository:
 
 ```bash
@@ -159,11 +159,11 @@ outcomes used to test AI agents before deployment. A benchmark is only useful if
 realistic range of behavior; otherwise, agents get rewarded or penalized for the wrong reasons. Our goal was to design
 an evaluation framework that:
 
-1. **defines and operationalizes two dataset-quality metrics**: correctness and tool usage diversity;
-2. **validates** each metric by showing it responds correctly to known, injected defects;
-3. **applies** both metrics to Automation Anywhere's synthetic dataset and to τ²-bench, a carefully curated public
+1. **Defines and operationalizes two dataset-quality metrics**: correctness and tool usage diversity;
+2. **Validates** each metric by showing it responds correctly to known, injected defects;
+3. **Applies** both metrics to Automation Anywhere's synthetic dataset and to τ²-bench, a carefully curated public
    benchmark used as a reference point; and
-4. **reports** each dataset's strengths and weaknesses clearly enough for someone new to either dataset.
+4. **Reports** each dataset's strengths and weaknesses clearly enough for someone new to either dataset.
 
 We evaluated **datasets, not agents**: the framework reads task definitions, tools, and reference solutions, and does
 not run an agent.
