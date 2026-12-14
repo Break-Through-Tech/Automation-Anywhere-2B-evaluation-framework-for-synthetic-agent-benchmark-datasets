@@ -338,7 +338,7 @@ A task can have no failed checks while some checks are unavailable. The results 
 lines are the expected scores and the orange dots are the observed scores. They agree at every tested rate.
 The same held across the 7 synthetic domains, which each used 4 corruption types.*
 
-Slide 18 reports **4,725 corrupted task evaluations across 10 distinct defect types**. That total includes 3,800
+Our validation **4,725 corrupted task evaluations across 10 distinct defect types**. That total includes 3,800
 evaluations across the 10 benchmark-domain runs, 777 from the constructed control campaigns, and 148 from the harness
 demo. Every injected defect lowered the score and was caught by the intended check. The deterministic evaluator
 produced **0 false alarms on 60 constructed clean controls**.
@@ -380,7 +380,7 @@ with τ²-bench listed first. Policy compliance scored lowest in both datasets.
 *Figure 5. Restricting the data to a single tool drops every domain to 0.00, and keeping only single-tool tasks
 lowers each τ²-bench score. Synthetic domain scores average **0.87** (range 0.86–0.90), and τ²-bench domain scores
 average **0.67** (range 0.52–0.81). Scripted synthetic workflows tend to spread calls across most of the available
-tools. In τ²-bench, most telecom tasks use a single call.
+tools. In τ²-bench, most telecom tasks use a single call.*
 
 ### Against the challenge's success criteria
 
