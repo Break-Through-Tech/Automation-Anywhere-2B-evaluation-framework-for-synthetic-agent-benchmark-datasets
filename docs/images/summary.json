@@ -1,0 +1,832 @@
+{
+  "datasets": [
+    {
+      "family": "synthetic",
+      "name": "banking_accounts_deposits",
+      "label": "banking accounts deposits",
+      "diversity": {
+        "inventory": 12,
+        "used": 10,
+        "calls": 71,
+        "baseline": 0.9009820865291577,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 8,
+      "deterministic": 0.96875,
+      "task_pass_rate": 0.875,
+      "validation": "pass",
+      "calls_per_task": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 1,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "name": "banking_customer_onboarding",
+      "label": "banking customer onboarding",
+      "diversity": {
+        "inventory": 11,
+        "used": 8,
+        "calls": 53,
+        "baseline": 0.8638098277150303,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 6,
+      "deterministic": 0.875,
+      "task_pass_rate": 0.5,
+      "validation": "pass",
+      "calls_per_task": [
+        8,
+        8,
+        9,
+        8,
+        10,
+        10
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 3,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "name": "banking_fraud_monitoring",
+      "label": "banking fraud monitoring",
+      "diversity": {
+        "inventory": 13,
+        "used": 10,
+        "calls": 93,
+        "baseline": 0.8587034419815264,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 13,
+      "deterministic": 1.0,
+      "task_pass_rate": 1.0,
+      "validation": "pass",
+      "calls_per_task": [
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        8,
+        6,
+        6,
+        7,
+        8
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 0,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "name": "healthcare_patient_onboarding",
+      "label": "healthcare patient onboarding",
+      "diversity": {
+        "inventory": 12,
+        "used": 9,
+        "calls": 71,
+        "baseline": 0.8616529993019899,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 9,
+      "deterministic": 0.9444444444444444,
+      "task_pass_rate": 0.7777777777777778,
+      "validation": "pass",
+      "calls_per_task": [
+        9,
+        9,
+        8,
+        9,
+        5,
+        7,
+        5,
+        9,
+        10
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 2,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "name": "healthcare_prior_authorization",
+      "label": "healthcare prior authorization",
+      "diversity": {
+        "inventory": 12,
+        "used": 10,
+        "calls": 63,
+        "baseline": 0.869224743033185,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 9,
+      "deterministic": 0.8333333333333334,
+      "task_pass_rate": 0.3333333333333333,
+      "validation": "pass",
+      "calls_per_task": [
+        8,
+        8,
+        10,
+        8,
+        5,
+        8,
+        6,
+        8,
+        2
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 6,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "name": "insurance_claims_intake",
+      "label": "insurance claims intake",
+      "diversity": {
+        "inventory": 12,
+        "used": 9,
+        "calls": 97,
+        "baseline": 0.877006245574,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 10,
+      "deterministic": 0.95,
+      "task_pass_rate": 0.8,
+      "validation": "pass",
+      "calls_per_task": [
+        9,
+        9,
+        8,
+        8,
+        24,
+        9,
+        9,
+        7,
+        5,
+        9
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 2,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "name": "manufacturing_purchase_to_pay",
+      "label": "manufacturing purchase to pay",
+      "diversity": {
+        "inventory": 12,
+        "used": 10,
+        "calls": 58,
+        "baseline": 0.8887459423456072,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": null
+      },
+      "tasks": 9,
+      "deterministic": 1.0,
+      "task_pass_rate": 1.0,
+      "validation": "pass",
+      "calls_per_task": [
+        9,
+        9,
+        7,
+        4,
+        5,
+        3,
+        4,
+        8,
+        9
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 0,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "inconsistent_expected_output",
+        "invalid_title_type",
+        "unknown_tool",
+        "unmatched_python_reference"
+      ]
+    },
+    {
+      "family": "tau2",
+      "name": "retail",
+      "label": "τ² retail",
+      "diversity": {
+        "inventory": 16,
+        "used": 15,
+        "calls": 550,
+        "baseline": 0.8073714929330424,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": 0.4920285308201589
+      },
+      "tasks": 114,
+      "deterministic": 0.9568713450292398,
+      "task_pass_rate": 0.868421052631579,
+      "validation": "pass",
+      "calls_per_task": [
+        5,
+        5,
+        11,
+        12,
+        13,
+        5,
+        6,
+        6,
+        6,
+        6,
+        5,
+        6,
+        5,
+        5,
+        6,
+        7,
+        9,
+        6,
+        5,
+        7,
+        10,
+        12,
+        7,
+        12,
+        0,
+        6,
+        8,
+        6,
+        11,
+        6,
+        13,
+        12,
+        13,
+        6,
+        6,
+        7,
+        1,
+        4,
+        4,
+        5,
+        4,
+        10,
+        10,
+        5,
+        5,
+        5,
+        7,
+        7,
+        6,
+        10,
+        1,
+        6,
+        5,
+        6,
+        12,
+        13,
+        7,
+        0,
+        6,
+        5,
+        4,
+        5,
+        5,
+        7,
+        8,
+        3,
+        5,
+        5,
+        4,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        4,
+        5,
+        1,
+        1,
+        2,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 0,
+        "references": 5,
+        "output_consistency": 10
+      },
+      "campaigns": [
+        "broken_precondition",
+        "malformed_action",
+        "missing_argument",
+        "missing_entity",
+        "unexpected_argument",
+        "unknown_tool",
+        "wrong_type"
+      ]
+    },
+    {
+      "family": "tau2",
+      "name": "airline",
+      "label": "τ² airline",
+      "diversity": {
+        "inventory": 14,
+        "used": 10,
+        "calls": 142,
+        "baseline": 0.6824665370736126,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": 0.6227323407884627
+      },
+      "tasks": 50,
+      "deterministic": 1.0,
+      "task_pass_rate": 1.0,
+      "validation": "pass",
+      "calls_per_task": [
+        0,
+        2,
+        3,
+        2,
+        6,
+        1,
+        1,
+        5,
+        4,
+        1,
+        0,
+        1,
+        5,
+        1,
+        2,
+        1,
+        1,
+        3,
+        5,
+        1,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        0,
+        1,
+        0,
+        3,
+        3,
+        0,
+        5,
+        5,
+        0,
+        1,
+        1,
+        4,
+        2,
+        11,
+        2,
+        8,
+        10,
+        6,
+        19,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 0,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "broken_precondition",
+        "malformed_action",
+        "missing_argument",
+        "missing_entity",
+        "unexpected_argument",
+        "unknown_tool",
+        "wrong_type"
+      ]
+    },
+    {
+      "family": "tau2",
+      "name": "telecom",
+      "label": "τ² telecom",
+      "diversity": {
+        "inventory": 13,
+        "used": 5,
+        "calls": 123,
+        "baseline": 0.5154709979180878,
+        "one_global_tool": 0.0,
+        "one_tool_tasks": 0.4213650363444169
+      },
+      "tasks": 114,
+      "deterministic": 1.0,
+      "task_pass_rate": 1.0,
+      "validation": "pass",
+      "calls_per_task": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "check_failures": {
+        "schema": 0,
+        "signatures": 0,
+        "references": 0,
+        "output_consistency": 0
+      },
+      "campaigns": [
+        "broken_precondition",
+        "malformed_action",
+        "missing_argument",
+        "missing_entity",
+        "unexpected_argument",
+        "unknown_tool",
+        "wrong_type"
+      ]
+    }
+  ],
+  "llm_judge_synthetic": {
+    "banking_accounts_deposits": {
+      "judged": 7,
+      "mean": 0.8035714285714286,
+      "dimension_counts": {
+        "task_consistency": {
+          "1.0": 4,
+          "0.5": 3
+        },
+        "expected_outcome_validity": {
+          "1.0": 4,
+          "0.5": 3
+        },
+        "policy_compliance": {
+          "1.0": 5,
+          "0.5": 2
+        },
+        "workflow_feasibility": {
+          "1.0": 4,
+          "0.5": 3
+        }
+      }
+    },
+    "banking_customer_onboarding": {
+      "judged": 6,
+      "mean": 0.625,
+      "dimension_counts": {
+        "task_consistency": {
+          "1.0": 1,
+          "0.5": 5
+        },
+        "expected_outcome_validity": {
+          "0.5": 5,
+          "1.0": 1
+        },
+        "policy_compliance": {
+          "1.0": 4,
+          "0.0": 1,
+          "0.5": 1
+        },
+        "workflow_feasibility": {
+          "1.0": 2,
+          "0.0": 1,
+          "0.5": 3
+        }
+      }
+    },
+    "banking_fraud_monitoring": {
+      "judged": 13,
+      "mean": 0.5384615384615384,
+      "dimension_counts": {
+        "task_consistency": {
+          "1.0": 8,
+          "0.5": 5
+        },
+        "expected_outcome_validity": {
+          "1.0": 4,
+          "0.5": 5,
+          "0.0": 4
+        },
+        "policy_compliance": {
+          "0.5": 7,
+          "0.0": 6
+        },
+        "workflow_feasibility": {
+          "1.0": 5,
+          "0.0": 3,
+          "0.5": 5
+        }
+      }
+    },
+    "healthcare_patient_onboarding": {
+      "judged": 9,
+      "mean": 0.5,
+      "dimension_counts": {
+        "task_consistency": {
+          "0.5": 8,
+          "1.0": 1
+        },
+        "expected_outcome_validity": {
+          "0.5": 7,
+          "1.0": 1,
+          "0.0": 1
+        },
+        "policy_compliance": {
+          "0.5": 8,
+          "0.0": 1
+        },
+        "workflow_feasibility": {
+          "0.5": 7,
+          "0.0": 1,
+          "1.0": 1
+        }
+      }
+    },
+    "healthcare_prior_authorization": {
+      "judged": 9,
+      "mean": 0.6111111111111112,
+      "dimension_counts": {
+        "task_consistency": {
+          "0.5": 6,
+          "1.0": 3
+        },
+        "expected_outcome_validity": {
+          "1.0": 1,
+          "0.5": 8
+        },
+        "policy_compliance": {
+          "1.0": 3,
+          "0.5": 5,
+          "0.0": 1
+        },
+        "workflow_feasibility": {
+          "0.5": 5,
+          "0.0": 1,
+          "1.0": 3
+        }
+      }
+    },
+    "insurance_claims_intake": {
+      "judged": 10,
+      "mean": 0.475,
+      "dimension_counts": {
+        "task_consistency": {
+          "0.5": 7,
+          "1.0": 3
+        },
+        "expected_outcome_validity": {
+          "0.5": 8,
+          "0.0": 2
+        },
+        "policy_compliance": {
+          "0.5": 7,
+          "0.0": 3
+        },
+        "workflow_feasibility": {
+          "0.5": 8,
+          "0.0": 1,
+          "1.0": 1
+        }
+      }
+    },
+    "manufacturing_purchase_to_pay": {
+      "judged": 9,
+      "mean": 0.5694444444444444,
+      "dimension_counts": {
+        "task_consistency": {
+          "0.5": 7,
+          "1.0": 2
+        },
+        "expected_outcome_validity": {
+          "0.5": 7,
+          "1.0": 2
+        },
+        "policy_compliance": {
+          "0.5": 5,
+          "1.0": 2,
+          "0.0": 2
+        },
+        "workflow_feasibility": {
+          "1.0": 2,
+          "0.5": 6,
+          "0.0": 1
+        }
+      }
+    }
+  }
+}

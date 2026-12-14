@@ -138,6 +138,7 @@ task is applied in each campaign. Campaigns isolate corruption kinds.
         exclusions.extend({"kind": kind, "task_id": key, "reason": "target_check_not_passing"}
                           for key in sorted(group) if key not in eligible)
         random.Random(seed).shuffle(eligible)
+        replayed = {}
         for rate in rates:
             count = int(len(eligible) * rate + .5)
             selected = set(eligible[:count])
@@ -151,7 +152,12 @@ task is applied in each campaign. Campaigns isolate corruption kinds.
                 if mutation:
                     changed = deepcopy(tasks[key])
                     original = replace_at(changed, mutation["path"], mutation["replacement"])
-                    outcomes[key] = verdict(evaluator, changed, categories, mode)
+                    if mode == "deterministic" and key in replayed:
+                        outcomes[key] = replayed[key]
+                    else:
+                        outcomes[key] = verdict(evaluator, changed, categories, mode)
+                        if mode == "deterministic":
+                            replayed[key] = outcomes[key]
                     expected_checks = {**baseline[key]["checks"],
                                        **mutation.get("expected_checks", {mutation["expected_check"]: 0})}
                     expected_total += score_checks(expected_checks, categories, mode) - baseline[key]["score"]
